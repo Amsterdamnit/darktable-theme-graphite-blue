@@ -1,0 +1,532 @@
+/*
+    graphite-blue — a darktable UI theme
+    P1 "曜石墨蓝" · F1 Noto Sans SC · R2 柔和圆角 (10 / 8 / 6 px)
+
+    Install:  <config dir>/themes/graphite-blue.css
+              Windows: C:\Users\<you>\AppData\Local\darktable\themes\graphite-blue.css
+    Then pick "graphite-blue" in Preferences > General > theme.
+
+    Notes:
+      - The @import below points at this machine's darktable installation
+        (D:/darktable). If darktable moves, update the path.
+      - Keep darktable's built-in appearance options OFF so they don't fight
+        this theme: rounded module headers, condensed module controls,
+        focused / expanded module border, accent colour.
+      - Slider knobs are round when Preferences > Miscellaneous > interface >
+        slider marker shape is set to "circle" (needs a restart).
+      - The photo canvas (darkroom_bg_color) intentionally stays neutral
+        mid-grey #777777, as darktable requires for unbiased colour judgement.
+*/
+
+@import url("file:///D:/darktable/share/darktable/themes/darktable.css");
+
+/* ======================================================================
+   1. Design tokens
+   ====================================================================== */
+
+/* graphite-blue palette */
+@define-color bg_color #131518;              /* window ground / panel gutters */
+@define-color panel_color #1D2126;           /* module cards */
+@define-color control_color #242A31;         /* wells, controls, collapsible */
+@define-color border_color #343C46;          /* card and control outlines */
+@define-color border_strong #44505D;         /* hover outlines */
+@define-color text_primary #E8ECF0;
+@define-color text_secondary #A7B2BE;
+@define-color text_muted #7E8997;
+@define-color accent_color #5B9DFF;
+@define-color accent_ink #0E1622;
+@define-color hover_bg #2A323B;
+@define-color active_header #232D3C;         /* panel + 10% accent */
+@define-color field_sunken #161A1F;
+@define-color popup_bg #232A31;
+
+/* ---- base darktable semantics ---- */
+@define-color selected_bg_color #2C3644;
+@define-color base_color @fg_color;
+@define-color text_color #9AA7B6;
+@define-color fg_color @text_primary;
+@define-color placeholder_text_color #6F7B8A;
+@define-color disabled_fg_color #5E6A78;
+
+/* scroll bars */
+@define-color scroll_bar_bg #191D22;
+@define-color scroll_bar_inactive #3A4553;
+@define-color scroll_bar_active #7F91A7;
+
+/* modules */
+@define-color plugin_bg_color @panel_color;
+@define-color plugin_label_color @text_primary;
+@define-color section_label #93A0B0;
+@define-color collapsible_bg_color @control_color;
+
+/* bauhaus controls: blue fill from the origin, round neutral knob */
+@define-color bauhaus_bg @control_color;
+@define-color bauhaus_fill #408AFF;            /* SCREEN-blended over the track, reads as #5B9DFF */
+@define-color bauhaus_fg @fg_color;
+@define-color bauhaus_border @border_color;
+@define-color bauhaus_indicator_border @border_strong;
+@define-color bauhaus_bg_hover @hover_bg;
+@define-color bauhaus_fg_hover #FFFFFF;
+@define-color bauhaus_fg_selected #F4F7FB;
+@define-color bauhaus_fg_insensitive alpha(@fg_color, 0.36);
+@define-color gslider_marker_fg @text_primary;
+@define-color gslider_marker_fg_hover #FFFFFF;
+@define-color gslider_marker_bg #101317;
+
+/* buttons */
+@define-color button_bg #222931;
+@define-color button_fg alpha(@fg_color, 0.62);
+@define-color button_border @border_color;
+@define-color button_hover_bg #3B495B;
+@define-color button_hover_fg #0F141A;
+
+/* text fields */
+@define-color field_bg @field_sunken;
+@define-color field_fg @fg_color;
+@define-color field_active_bg #1F252C;
+@define-color field_active_fg @text_primary;
+@define-color field_selected_bg #2F5A94;
+@define-color field_selected_fg #F5F8FF;
+@define-color field_hover_bg #2B3541;
+@define-color field_hover_fg #FFFFFF;
+
+/* popups and overlays */
+@define-color tooltip_bg_color @popup_bg;
+@define-color tooltip_fg_color @text_primary;
+@define-color really_dark_bg_color #0E1114;
+@define-color log_fg_color @text_primary;
+
+/* views — canvas stays neutral middle grey */
+@define-color darkroom_bg_color #777777;
+@define-color darkroom_preview_bg_color @darkroom_bg_color;
+@define-color lighttable_bg_color #171A1F;
+@define-color lighttable_preview_bg_color @darkroom_bg_color;
+@define-color print_bg_color @lighttable_bg_color;
+
+/* lighttable and filmstrip thumbnails */
+@define-color thumbnail_font_color #CBD4DE;
+@define-color thumbnail_bg_color #252B33;
+@define-color thumbnail_star_bg_color #232A32;
+@define-color thumbnail_star_hover_color #FFFFFF;
+@define-color thumbnail_localcopy @text_primary;
+@define-color thumbnail_fg_color @text_secondary;
+@define-color thumbnail_bg50_color #E8ECF0;
+@define-color thumbnail_selected_bg_color #35414F;
+@define-color thumbnail_hover_bg_color #303A46;
+@define-color thumbnail_hover_fg_color #FFFFFF;
+@define-color filmstrip_bg_color @bg_color;
+@define-color timeline_bg_color #0F1215;
+@define-color timeline_fg_color @text_secondary;
+@define-color timeline_text_bg_color alpha(#0B0D10, 0.82);
+@define-color timeline_text_fg_color alpha(#FFFFFF, 0.92);
+@define-color range_bg_color alpha(@fg_color, 0.06);
+@define-color range_sel_color alpha(@accent_color, 0.55);
+@define-color range_icon_color alpha(@text_secondary, 0.45);
+@define-color range_cursor_color alpha(@fg_color, 0.8);
+
+/* graphs (histogram, navigation, tone curves) */
+@define-color graph_bg #15191E;
+@define-color graph_exterior #111418;
+@define-color graph_border #262E37;
+@define-color graph_fg #C4CED9;
+@define-color graph_fg_active #F2F5F8;
+@define-color graph_grid #232A32;
+@define-color graph_overlay #777777;
+@define-color inset_histogram alpha(@text_secondary, 0.25);
+
+/* accents used by built-in chunks / masks */
+@define-color accent_blue @accent_color;
+@define-color accent_green #6FC7A4;
+@define-color accent_yellow #E4C46C;
+@define-color accent_orange #E39B63;
+@define-color mask_list_bg #181C21;
+@define-color mask_rest #181C21;
+@define-color mask_group_rest #222932;
+@define-color mask_selected_top #2A3B52;
+@define-color mask_selected_element_group #263445;
+@define-color mask_hover_top #2A333F;
+@define-color mask_selected_frame @accent_color;
+
+/* ======================================================================
+   2. Typography — Noto Sans SC everywhere
+   ====================================================================== */
+
+* {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* base darktable.css sets an explicit family on these selectors; repeat
+   them so they do not fall back to Arial Unicode MS */
+combobox, combobox *, togglebutton, togglebutton *,
+notebook, notebook *, notebook tab, notebook tab *,
+table, table *, row, row *, frame, frame *, filechooser, filechooser *,
+filechooserdialog, filechooserdialog *, alignment, entry, entry *,
+textview, textview *, dialog, dialog *, colorswatch, colorswatch *,
+stack, stack *, scrollbar, scrollbar *, scale, scale *, button, button *,
+treeview, treeview *, menu, menu *, separator, eventbox, eventbox *, box, box *,
+.dt_plugin_ui, .dt_bauhaus, .dt_bauhaus_popup,
+notebook tabs, #blending-tabs, #guides-line, #modules-tabs,
+#iop-panel-label, #lib-panel-label, #iop-module-name, #lib-module-name,
+.dt_section_label:not(#blending-box),
+#blending-box .dt_section_label label,
+#blending-box .dt_section_label .dt_bauhaus,
+#non-flat {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* splash screen: base CSS asks for "Inter" here */
+#splashscreen-description, #splashscreen-progress {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* mask manager help pages: base CSS wants Roboto Light + italic, which
+   falls back to Segoe UI and gives Chinese a faux oblique */
+.dt_masks_note label {
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* fixed-width spots (CSS editor, colour values, history / snapshot numbers)
+   keep a true monospace for digits, with Noto Sans SC behind it for CJK */
+.dt_monospace {
+  font-family: "Cascadia Mono", "Consolas", "Noto Sans SC", monospace;
+}
+
+#iop-panel-label, #lib-panel-label {
+  font-weight: 500;
+  font-size: 1.03em;
+  color: @plugin_label_color;
+}
+
+/* section titles inside modules: smaller, spaced, quiet rule */
+.dt_section_label:not(#blending-box),
+#blending-box .dt_section_label label,
+#blending-box .dt_section_label .dt_bauhaus {
+  font-weight: 500;
+  font-size: 0.95em;
+  color: @section_label;
+  border-bottom: 1px solid alpha(@fg_color, 0.08);
+  padding: 0.22em 0 0.18em 0;
+}
+
+/* ======================================================================
+   3. Shell — window, view switcher, toolbars
+   ====================================================================== */
+
+#outer-border {
+  background-color: #0D1013;
+}
+
+#view-label, #view-dropdown {
+  font-size: 1.5em;
+  border-radius: 8px;
+  color: @text_muted;
+  padding: 0.08em 0.42em;
+}
+
+#view-label:selected {
+  color: @accent_color;
+  font-weight: 600;
+}
+
+#view-label:hover, #view-dropdown .combo:hover {
+  color: @text_primary;
+  background-color: alpha(@fg_color, 0.06);
+}
+
+#header-toolbar, #footer-toolbar {
+  padding: 0.3em 0.45em;
+  background-color: transparent;
+}
+
+.search, #dt-range-band {
+  border-radius: 8px;
+}
+
+.search {
+  background-color: @range_bg_color;
+}
+
+#dt-range-band {
+  border-color: alpha(@fg_color, 0.08);
+}
+
+/* ======================================================================
+   4. Side panels & module cards
+   ====================================================================== */
+
+/* module cards: IOP modules are #iop-expander; library modules are plain
+   GtkBox children of the sidebar vbox (named plugins_vbox_left on both sides) */
+#plugins_vbox_left > box,
+#left #iop-expander,
+#right #iop-expander {
+  background-color: @panel_color;
+  border: 1px solid @border_color;
+  border-radius: 10px;
+  margin: 4px 6px;
+}
+
+#iop-expander.dt_module_focus {
+  border-color: @accent_color;
+  box-shadow: 0 0 0 1px alpha(@accent_color, 0.20);
+}
+
+#module-header {
+  background-color: transparent;
+  border-bottom: none;
+  border-radius: 9px;
+  padding: 0.4em 0.45em 0.4em 0.5em;
+}
+
+/* expanded: divider under the header, square bottom corners of the header */
+.dt_module_expanded #module-header {
+  border-bottom: 1px solid alpha(@fg_color, 0.07);
+  border-radius: 9px 9px 0 0;
+}
+
+/* module switched on: header takes a subtle wash of the accent */
+.dt_module_active #module-header {
+  background-color: @active_header;
+}
+
+/* keep the card's bottom corners visible under the plugin body */
+.dt_plugin_ui {
+  border-bottom-left-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+
+.dt_plugin_ui_main {
+  padding: 0.32em 0.62em 0.58em 0.62em;
+}
+
+/* power toggle takes the accent when the module is on */
+#left #module-header > button:first-child:checked,
+#right #module-header > button:first-child:checked,
+#right #basics-header-box > button:first-child:checked {
+  color: @accent_color;
+}
+
+#left #module-header > button:first-child:hover,
+#right #module-header > button:first-child:hover,
+#right #basics-header-box > button:first-child:hover {
+  background-color: alpha(@fg_color, 0.09);
+  color: @text_primary;
+}
+
+/* quick access panel reads as one more card */
+#basics-box, #basics-box-labels {
+  background-color: @panel_color;
+  border: 1px solid @border_color;
+  border-radius: 10px;
+  margin: 4px 6px;
+}
+
+#basics-box-labels widget {
+  border-top-color: alpha(@fg_color, 0.07);
+}
+
+/* module group selector */
+#modules-tabs {
+  background-color: alpha(@fg_color, 0.045);
+  border-radius: 8px;
+  margin: 4px 6px 2px 6px;
+  padding: 2px;
+}
+
+#modules-tabs .dt_module_btn {
+  border-radius: 6px;
+}
+
+#modules-tabs .dt_module_btn:checked {
+  background-color: alpha(@accent_color, 0.20);
+  color: @accent_color;
+}
+
+/* collapsible sub-sections inside modules */
+#collapsible {
+  background-color: @control_color;
+  border: 1px solid alpha(@fg_color, 0.07);
+  border-radius: 8px;
+  padding: 0.32em 0.4em;
+}
+
+#collapsible #bauhaus-slider {
+  background-color: @control_color;
+}
+
+#module-filtering #collect-rule-widget {
+  border-radius: 8px;
+}
+
+/* ======================================================================
+   5. Buttons, fields, checks, notifications
+   ====================================================================== */
+
+button, checkbutton check, entry, textview, #non-flat {
+  border-radius: 8px;
+}
+
+.dt_module_btn, .path-bar button, header button,
+.image-button, .text-button {
+  border-radius: 6px;
+}
+
+.dt_module_btn {
+  color: @button_fg;
+}
+
+entry {
+  background-color: @field_sunken;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  color: @field_fg;
+}
+
+entry:hover {
+  background-color: @field_hover_bg;
+  border-color: @border_strong;
+  color: @field_hover_fg;
+}
+
+entry:focus {
+  border-color: @accent_color;
+}
+
+checkbutton check {
+  background-color: @field_sunken;
+  border: 1px solid @border_strong;
+  border-radius: 5px;
+}
+
+checkbutton check:hover {
+  border-color: @accent_color;
+}
+
+checkbutton check:checked {
+  background-color: @accent_color;
+  border-color: @accent_color;
+  color: @accent_ink;
+}
+
+/* ======================================================================
+   6. Tabs, scrollbars, popups, tooltips
+   ====================================================================== */
+
+notebook tab label {
+  border-bottom: 2px solid transparent;
+  color: @text_muted;
+  padding: 0.3em 0.2em;
+}
+
+notebook tab:hover label {
+  border-bottom-color: @border_strong;
+  color: @text_secondary;
+}
+
+notebook tab:checked label {
+  border-bottom-color: @accent_color;
+  color: @text_primary;
+  font-weight: 600;
+}
+
+scrollbar {
+  background-color: transparent;
+  border-radius: 999px;
+  margin: 2px;
+}
+
+scrollbar slider {
+  background-color: @scroll_bar_inactive;
+  border: none;
+  border-radius: 999px;
+}
+
+scrollbar slider:hover {
+  background-color: @scroll_bar_active;
+}
+
+scrollbar slider:active {
+  background-color: @accent_color;
+}
+
+menu, popover, .popup, context-menu, #range-current {
+  background-color: @tooltip_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 10px;
+}
+
+popover {
+  box-shadow: 0 10px 28px alpha(#000000, 0.55);
+}
+
+tooltip, #range-current {
+  background-color: @tooltip_bg_color;
+  border: 1px solid @border_strong;
+  border-radius: 8px;
+  padding: 0.35em 0.6em;
+  color: @tooltip_fg_color;
+  box-shadow: 0 4px 14px alpha(#000000, 0.45);
+}
+
+tooltip label, #range-current label {
+  color: @tooltip_fg_color;
+}
+
+.combo:hover {
+  border-radius: 6px;
+  background-color: alpha(@fg_color, 0.07);
+}
+
+/* ======================================================================
+   7. Lighttable, filmstrip, thumbnails
+   ====================================================================== */
+
+#thumbtable-filmstrip {
+  background-color: @bg_color;
+}
+
+#thumb-back {
+  border: 1px solid @bg_color;
+  border-radius: 6px;
+}
+
+/* selected / active thumbnail: dark gap + accent ring, no layout shift */
+.dt_act_on_hover #thumb-main:active #thumb-back,
+.dt_act_on_hover #thumb-main:selected #thumb-back,
+.dt_act_on_selection #thumb-main:active #thumb-back,
+.dt_act_on_selection #thumb-main:selected #thumb-back,
+#thumbtable-filmstrip #thumb-main:active #thumb-back {
+  box-shadow: inset 0 0 0 1px @bg_color, inset 0 0 0 3px @accent_color;
+}
+
+#thumbtable-filmstrip #thumb-main:active #thumb-cursor {
+  color: @accent_color;
+}
+
+/* hover overlays: dark translucent footer instead of the stock light band */
+.dt_overlays_hover_extended #thumb-main:hover #thumb-bottom,
+.dt_overlays_mixed #thumb-main:hover #thumb-bottom,
+.dt_overlays_hover #thumb-main:hover #thumb-bottom {
+  background-image: linear-gradient(rgba(44, 54, 66, 0.94) 0%, rgba(44, 54, 66, 0.94) 90%, rgba(44, 54, 66, 0) 100%);
+}
+
+.dt_overlays_hover_block #thumb-image:hover #thumb-bottom {
+  background-color: rgba(22, 27, 34, 0.88);
+}
+
+/* ======================================================================
+   8. Dialogs (preferences, about, masks)
+   ====================================================================== */
+
+#preferences-box .sidebar row:selected {
+  background-color: alpha(@accent_color, 0.12);
+  border-left-color: @accent_color;
+  color: @text_primary;
+}
+
+#usercss-box {
+  background-color: #15191E;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+}

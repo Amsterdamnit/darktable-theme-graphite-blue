@@ -1,0 +1,10 @@
+# WorkBuddy workspace data (memory, config backups)
+.workbuddy/
+
+# WorkBuddy canvas files
+*.miora
+
+# darktable databases / sidecars, just in case
+*.db
+*.db.lock
+*.xmp
